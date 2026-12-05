@@ -1,4 +1,4 @@
-# Gradle / Android build output and caches
+# Gradle caches and generated build output
 .gradle/
 **/.gradle/
 **/build/
@@ -6,20 +6,23 @@ gradleBuild/
 out/
 local.properties
 captures/
-app/release
+app/release/
 .externalNativeBuild/
 .cxx/
+
+# Android build artifacts
 *.apk
 *.aab
 *.ap_
 *.dex
 *.class
-*.jar
+*.hprof
+output-metadata.json
+
+# Compiled libraries and objects (keep required source archives such as app/libs/libbox.aar)
 *.so
 *.o
 *.a
-*.hprof
-output-metadata.json
 
 # Android Studio / IntelliJ
 .idea/
@@ -29,6 +32,10 @@ output-metadata.json
 .run/
 .navigation/
 .kotlin/
+
+# Gradle wrapper: keep the wrapper bootstrap JAR versioned so clones can use gradlew
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
 
 # Signing material and local secrets (never commit)
 *.jks
@@ -56,6 +63,7 @@ secret/
 *.db-wal
 *.db-shm
 *.kbx
+*.nxb
 *passwords*.csv
 *Passwords.csv
 *credentials*.csv
