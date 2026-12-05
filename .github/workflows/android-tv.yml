@@ -1,0 +1,86 @@
+name: Android TV build
+
+on:
+  push:
+    branches:
+      - feature/android-tv-adaptation
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  tv-debug:
+    name: Test and assemble TV variant
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Install Android SDK Platform 36
+        run: |
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Rebuild libbox for all TV architectures
+        run: |
+          python3 tools/fetch_libbox.py --version 1.14.6 --abis arm64-v8a armeabi-v7a x86 x86_64
+
+      # The repository currently tracks gradlew and gradlew.bat but omits
+      # gradle-wrapper.jar. Provision the pinned Gradle distribution directly.
+      - name: Set up Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Run Android TV unit tests
+        id: unit-tests
+        run: gradle --no-daemon testTvDebugUnitTest --stacktrace
+        continue-on-error: true
+
+      - name: Assemble mobile debug APK regression check
+        run: gradle --no-daemon assembleMobileDebug --stacktrace
+
+      - name: Assemble Android TV APK
+        run: gradle --no-daemon assembleTvDebug --stacktrace
+
+      - name: Verify TV APK ABI splits and 16 KB page-size compatibility
+        shell: bash
+        run: |
+          APK_DIR="app/build/outputs/apk/tv/debug"
+          mapfile -t APKS < <(find "$APK_DIR" -maxdepth 1 -type f -name "*.apk" -print | sort)
+          if [ "${#APKS[@]}" -ne 4 ]; then
+            echo "Expected four ABI-split APKs, found ${#APKS[@]}"
+            printf '%s\n' "${APKS[@]}"
+            exit 1
+          fi
+          python3 tools/verify_tv_apk.py "${APKS[@]}"
+          for APK in "${APKS[@]}"; do
+            "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c -P 16 4 "$APK"
+          done
+
+      - name: Upload Android TV ABI-split debug APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: TornexVPN-AndroidTV-debug-ABI-splits
+          path: app/build/outputs/apk/tv/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve unit-test failure status
+        if: always() && steps.unit-tests.outcome == 'failure'
+        run: |
+          echo "::error::Android TV unit tests failed. The APK artifact was assembled and uploaded before reporting this test failure."
+          exit 1
