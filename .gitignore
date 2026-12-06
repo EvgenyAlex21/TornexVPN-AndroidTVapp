@@ -76,3 +76,7 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+*release/
+tools/__pycache__/
+app/libs/

@@ -52,7 +52,7 @@
 | Параметр | Значение |
 |---|---|
 | Android package ID TV | `app.tornex.vpn.tv` |
-| Версия приложения | `1.1.1-tv` (`versionCode = 3`) |
+| Версия приложения | `1.0.0` (`versionCode = 1`) |
 | `minSdk` | 26 (Android 8.0) |
 | `compileSdk` / `targetSdk` | 36 / 36 |
 | Native engine | sing-box / libbox `1.14.6` |

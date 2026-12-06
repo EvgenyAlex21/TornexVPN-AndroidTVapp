@@ -20,12 +20,9 @@ android {
             dimension = "device"
             applicationIdSuffix = ".tv"
             versionNameSuffix = "-tv"
-            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64") }
         }
     }
 
-    // Avoid a 300+ MB universal APK containing all four copies of libbox.so.
-    // The TV variant produces one installable APK per CPU architecture.
     splits {
         abi {
             isEnable = true
@@ -40,9 +37,8 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 3
-        versionName = "1.1.1"
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        ndk { abiFilters += listOf("arm64-v8a") }
     }
 
     buildFeatures { compose = true }
@@ -57,7 +53,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
