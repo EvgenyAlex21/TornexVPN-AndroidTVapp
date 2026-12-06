@@ -22,6 +22,20 @@
   <img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
 </p>
 
+
+<!-- TORNEX_PLATFORM_SWITCHER_START -->
+<div align="center">
+
+### 🌍 Tornex VPN на разных платформах
+
+[📱 Android](https://github.com/EvgenyAlex21/TornexVPN-Mobileapp) &nbsp; · &nbsp; **✅ 📺 Android TV** &nbsp; · &nbsp; [🖥️ Windows](https://github.com/EvgenyAlex21/TornexVPN-Desktopapp)
+
+*Один проект — три клиента. Выберите версию для своего устройства.*
+
+</div>
+<!-- TORNEX_PLATFORM_SWITCHER_END -->
+
+
 ---
 
 ## Содержание
@@ -268,6 +282,13 @@ CI-процесс в репозитории собирает Android TV APK дл
 Успешная компиляция APK не доказывает полноценную работу VPN на конкретной модели. Для заявления о поддержке устройства нужны аппаратные испытания: системное подтверждение VPN, стабильность foreground service, прохождение трафика, навигация пультом и работа после сна/перезапуска.
 
 Для Samsung Tizen, LG webOS, VIDAA, Roku OS и Amazon Vega OS Android APK не подходит — для этих систем потребуются отдельные приложения.
+
+## 🌐 Другие версии Tornex VPN
+
+Tornex доступен и на других устройствах:
+
+- 📱 **[Tornex VPN для Android](https://github.com/EvgenyAlex21/TornexVPN-Mobileapp)** — мобильное приложение.
+- 🖥️ **[Tornex VPN for Windows](https://github.com/EvgenyAlex21/TornexVPN-Desktopapp)** — desktop-клиент для Windows 10/11.
 
 ---
 
